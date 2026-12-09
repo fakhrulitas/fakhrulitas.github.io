@@ -1,63 +1,468 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="image/logo.webp" type="image" />
-    <link rel="stylesheet" href="css/style.css" />
+    <title>Fakhrul Mudzakkir Shiddiq | Portofolio Komputer & Proyek</title>
+    <link rel="icon" href="image/logo.webp" type="image/webp" />
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- CSS Terpisah -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({
+          publicKey: "1QIUJH6KEciA25QvB",
+        });
+      })();
+    </script>
+
+    <!-- JS Terpisah -->
     <script src="js/script.js" defer></script>
-    <title>Website Pribadi</title>
   </head>
   <body>
-    <nav>
-      <ul>
-        <!-- Burger Icon -->
-        <li class="icon">
-          <a href="javascript:void(0);" onclick="navFunction()">
-            <i class="fa fa-bars"></i>
-          </a>
-        </li>
+    <!-- ================= NAVBAR ================= -->
+    <header>
+      <nav class="navbar">
+        <a href="#home" class="brand">
+          <div class="brand-icon"><i class="fa-solid fa-terminal"></i></div>
+          <div>Fakhrul<span>.dev</span></div>
+        </a>
 
-        <!-- Navbar Links -->
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#home" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+          </li>
+          <li>
+            <a href="#about" class="nav-item"><i class="fa-solid fa-user-gear"></i> Tentang & CV</a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-item"><i class="fa-solid fa-microchip"></i> Keahlian</a>
+          </li>
+          <li>
+            <a href="#portfolio" class="nav-item"><i class="fa-solid fa-laptop-code"></i> Portofolio</a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-item"><i class="fa-solid fa-envelope"></i> Contact</a>
+          </li>
 
-        <!-- Dropdown -->
-        <li class="dropdown">
-          <a class="dropbtn">Social Media <i class="fa fa-caret-down"></i></a>
-          <div class="dropdown-content">
-            <a href="https://www.instagram.com/vsky.edit/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
-            <a href="https://tiktok.com/@famushi" target="_blank"><i class="fa-brands fa-tiktok"></i> Tiktok</a>
-            <a href="https://www.youtube.com/@famushi" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
-          </div>
-        </li>
-      </ul>
-      <button class="toggle-dark" onclick="toggleDarkMode()">
-        <img id="darkIcon" src="image/dark.png" alt="Dark Mode" style="width: 24px; height: 24px" />
-      </button>
-    </nav>
-    <section class="hero" id="home">
-      <div class="hero-text">
-        <h1>Halo, saya <u>Fakhrul</u></h1>
-        <p>Selamat datang di website pribadi saya. Di sini saya membagikan informasi diri, portofolio, dan cara menghubungi saya.</p>
+          <!-- Dropdown Social Media -->
+          <li class="dropdown" id="sosmedDropdown">
+            <a href="javascript:void(0);" class="dropbtn" onclick="toggleDropdown()">
+              <i class="fa-solid fa-share-nodes"></i> Social Media
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem"></i>
+            </a>
+            <div class="dropdown-content">
+              <a href="https://www.youtube.com/@famushi" target="_blank" rel="noopener"> <i class="fa-brands fa-youtube"></i> YouTube </a>
+              <a href="https://tiktok.com/@famushi" target="_blank" rel="noopener"> <i class="fa-brands fa-tiktok"></i> TikTok </a>
+              <a href="https://www.instagram.com/vsky.edit/" target="_blank" rel="noopener"> <i class="fa-brands fa-instagram"></i> Instagram </a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-btn" onclick="toggleDarkMode()" title="Ubah Tema Terang / Gelap" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun" id="themeIcon"></i>
+          </button>
+          <button class="menu-toggle" onclick="navFunction()" title="Menu Navigasi" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          <span>Mahasiswa Teknik Informatika • Lulusan TKJ • Terus Belajar</span>
+        </div>
+        <h1>
+          Halo, Saya <br />
+          <span class="gradient-text">Fakhrul Mudzakkir Shiddiq</span>
+        </h1>
+        <p class="hero-desc">
+          Pelajar sekaligus mahasiswa <strong>Teknik Informatika</strong> lulusan <strong>Teknik Komputer & Jaringan</strong> yang terus mengembangkan diri di bidang pembuatan website, aplikasi desktop/mobile, dan jaringan komputer.
+          Terbiasa bekerja teliti, mengikuti SOP, dan menjaga kualitas hasil kerja.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#portfolio" class="btn btn-primary"> <i class="fa-solid fa-rocket"></i> Lihat Proyek Saya </a>
+          <a href="#contact" class="btn btn-outline"> <i class="fa-solid fa-paper-plane"></i> Hubungi Saya </a>
+        </div>
       </div>
-      <img src="image/foto_circle.png" alt="Foto Profil" />
+
+      <!-- Banner Kanan: Gambar foto_circle.png dengan Drop Shadow -->
+      <div class="hero-visual">
+        <div class="hero-photo-frame">
+          <img src="image/foto_circle.png" onerror="this.src = 'image/logo.webp'" alt="Fakhrul Mudzakkir Shiddiq" class="hero-photo" />
+        </div>
+        <div class="hero-photo-caption">
+          <strong>Fakhrul Mudzakkir Shiddiq</strong>
+          <span><i class="fa-solid fa-location-dot"></i> Bekasi, Jawa Barat</span>
+        </div>
+      </div>
     </section>
+
+    <!-- ================= ABOUT & CREDENTIALS ================= -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-id-card"></i> Profil & CV</div>
+        <h2>Pendidikan, Pengalaman Kerja & Sertifikasi</h2>
+        <p>Ringkasan riwayat pendidikan di bidang komputer dan jaringan, pengalaman kerja, serta sertifikasi yang telah saya raih.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Kartu 1: Khusus Pendidikan -->
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Pendidikan</span>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">2024 – Sekarang</span>
+            <h4>Teknik Informatika — Universitas Pelita Bangsa</h4>
+            <p>Sedang menempuh studi dan terus belajar pemrograman web, aplikasi desktop (C#), basis data, serta pengembangan aplikasi Android.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">2021 – 2024</span>
+            <h4>Teknik Komputer & Jaringan — SMKN 1 Cikarang Selatan</h4>
+            <p>Lulus dengan nilai rata-rata ijazah <strong>84,85</strong>. Mempelajari dasar jaringan komputer, perakitan/perawatan PC, dan pembuatan web sederhana.[cite: 1]</p>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Khusus Pengalaman Kerja -->
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Pengalaman Kerja</span>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">Februari 2026 – Agustus 2026</span>
+            <h4>Operator Produksi (Injection) — PT. SMAP Indonesia</h4>
+            <p>Melakukan pemeriksaan kualitas produk secara visual, membersihkan burr menggunakan cutter, serta mengikuti SOP dalam proses produksi.[cite: 1]</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">Januari 2024 – April 2024</span>
+            <h4>Produksi (Praktek Kerja Lapangan) — PT. Space Indonesia</h4>
+            <p>Mengerjakan perhitungan, pemotongan, pemisahan bagian produk yang tidak diperlukan, serta pengemasan produk (Packing).[cite: 1]</p>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Sertifikasi & Penghargaan (Full Width) -->
+        <div class="card card-full">
+          <div class="card-title">
+            <i class="fa-solid fa-award"></i>
+            <span>Sertifikasi & Penghargaan</span>
+          </div>
+
+          <div class="cert-list cert-list-grid">
+            <div class="cert-item">
+              <div class="cert-info">
+                <i class="fa-solid fa-network-wired"></i>
+                <div>
+                  <h4>Sertifikat MikroTik MTCNA</h4>
+                  <p>Dasar konfigurasi dan manajemen jaringan MikroTik</p>
+                </div>
+              </div>
+              <span class="cert-badge">16 Nov 2023</span>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <i class="fa-solid fa-trophy"></i>
+                <div>
+                  <h4>Juara Harapan 2 Lomba Web AWS</h4>
+                  <p>Amazon Web Services — Kompetisi Web</p>
+                </div>
+              </div>
+              <span class="cert-badge">3 Okt 2023</span>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <i class="fa-solid fa-certificate"></i>
+                <div>
+                  <h4>Sertifikat Kompetensi BNSP TKJ</h4>
+                  <p>Kompetensi bidang Teknik Komputer dan Jaringan</p>
+                </div>
+              </div>
+              <span class="cert-badge">2 Des 2023</span>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <i class="fa-solid fa-language"></i>
+                <div>
+                  <h4>Sertifikat TOEIC — Skor 775</h4>
+                  <p>Kemampuan bahasa Inggris untuk membaca & memahami materi</p>
+                </div>
+              </div>
+              <span class="cert-badge">22 Sep 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-code"></i> Kemampuan</div>
+        <h2>Hal yang Sedang Saya Tekuni & Pelajari</h2>
+        <p>Keterampilan teknis dan non-teknis yang saya gunakan untuk mengerjakan tugas kuliah, proyek pribadi, maupun pekerjaan.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-globe"></i>
+            <span>Web & Desain</span>
+          </div>
+          <p class="card-desc">Belajar membuat tampilan website dan aplikasi web sederhana secara bertahap.</p>
+          <div class="skill-tags">
+            <span class="tag"><i class="fa-solid fa-palette"></i> Web Design</span>
+            <span class="tag"><i class="fa-brands fa-html5"></i> HTML & CSS</span>
+            <span class="tag"><i class="fa-brands fa-php"></i> PHP & MySQL</span>
+            <span class="tag"><i class="fa-brands fa-figma"></i> Figma</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-desktop"></i>
+            <span>Pemrograman & Aplikasi</span>
+          </div>
+          <p class="card-desc">Mengembangkan proyek latihan aplikasi desktop dan mobile sesuai materi kuliah.</p>
+          <div class="skill-tags">
+            <span class="tag"><i class="fa-solid fa-code"></i> C# (WPF / .NET MAUI)</span>
+            <span class="tag"><i class="fa-brands fa-android"></i> Android (Kotlin)</span>
+            <span class="tag"><i class="fa-solid fa-database"></i> SQL Server</span>
+            <span class="tag"><i class="fa-brands fa-github"></i> GitHub</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-network-wired"></i>
+            <span>Jaringan & Perkantoran</span>
+          </div>
+          <p class="card-desc">Bekal dasar dari jurusan TKJ dan penggunaan aplikasi perkantoran sehari-hari.</p>
+          <div class="skill-tags">
+            <span class="tag"><i class="fa-solid fa-route"></i> Jaringan Komputer (TKJ)</span>
+            <span class="tag"><i class="fa-solid fa-wifi"></i> Dasar MikroTik</span>
+            <span class="tag"><i class="fa-solid fa-file-word"></i> Microsoft Office</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Etos Kerja & Soft Skill</span>
+          </div>
+          <p class="card-desc">Kebiasaan kerja yang saya terapkan baik saat kuliah maupun di lingkungan produksi.</p>
+          <div class="skill-tags">
+            <span class="tag"><i class="fa-solid fa-magnifying-glass"></i> Teliti & Cek Kualitas</span>
+            <span class="tag"><i class="fa-solid fa-list-check"></i> Mengikuti SOP</span>
+            <span class="tag"><i class="fa-solid fa-clock"></i> Disiplin</span>
+            <span class="tag"><i class="fa-solid fa-users"></i> Kerja Sama Tim</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO SECTION ================= -->
+    <section id="portfolio">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-folder-open"></i> Portofolio</div>
+        <h2>Project Saya</h2>
+        <p>Beberapa proyek website, desain prototipe, dan aplikasi yang telah saya buat selama proses belajar.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Project 1 -->
+        <a href="https://website-resep-jawa-barat.vercel.app/" target="_blank" rel="noopener" class="project-card">
+          <div class="project-thumb">
+            <img src="image/Screenshot_111.png" alt="Project 1" />
+            <span class="project-category">Website</span>
+          </div>
+          <div class="project-body">
+            <h3>Website Resep Jawa Barat</h3>
+            <p>Website ini menyediakan konten tentang makanan-makanan khas Jawa Barat.</p>
+            <div class="project-footer">
+              <span>Lihat Website</span>
+              <span>Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="https://sites.google.com/view/seminar-basis-data-ti24c1" target="_blank" rel="noopener" class="project-card">
+          <div class="project-thumb">
+            <img src="image/Screenshot_112.png" alt="Project 2" />
+            <span class="project-category">Web Portal</span>
+          </div>
+          <div class="project-body">
+            <h3>Website Webinar</h3>
+            <p>Website pendaftaran dan sertifikat seminar online.</p>
+            <div class="project-footer">
+              <span>Lihat Website</span>
+              <span>Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 3 -->
+        <a href="https://www.figma.com/proto/mP7NdVAkQ4Bv6bNDtDzLfm/UX?node-id=2-346&t=DKyXokAkHhCJkcGQ" target="_blank" rel="noopener" class="project-card">
+          <div class="project-thumb">
+            <img src="image/Screenshot_113.png" alt="Project 3" />
+            <span class="project-category">Prototype</span>
+          </div>
+          <div class="project-body">
+            <h3>T-Cloud (WIP/Prototype)</h3>
+            <p>Aplikasi cloud berbasis Telegram.</p>
+            <div class="project-footer">
+              <span>Lihat Prototype</span>
+              <span>Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 4 -->
+        <a href="https://raw.githubusercontent.com/fakhrulitas/fakhrulitas.github.io/refs/heads/main/image/Screenshot_12.png" target="_blank" rel="noopener" class="project-card">
+          <div class="project-thumb">
+            <img src="image/Screenshot_12.png" alt="Project 4" />
+            <span class="project-category">Web App</span>
+          </div>
+          <div class="project-body">
+            <h3>TokoSegala</h3>
+            <p>Website Toko Online.</p>
+            <div class="project-footer">
+              <span>Lihat Gambar</span>
+              <span>Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 5 -->
+        <a href="https://raw.githubusercontent.com/fakhrulitas/fakhrulitas.github.io/refs/heads/main/image/Screenshot_13.png" target="_blank" rel="noopener" class="project-card">
+          <div class="project-thumb">
+            <img src="image/Screenshot_13.png" alt="Project 5" />
+            <span class="project-category">Aplikasi</span>
+          </div>
+          <div class="project-body">
+            <h3>E-health Smart Posture Guard</h3>
+            <p>Aplikasi monitoring postur tubuh menggunakan sensor akselerometer.</p>
+            <div class="project-footer">
+              <span>Lihat Gambar</span>
+              <span>Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-paper-plane"></i> Contact</div>
+        <h2>Hubungi Saya</h2>
+        <p>Silakan kirimkan pesan melalui formulir di bawah ini jika ingin menghubungi saya.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-address-book"></i>
+            <span>Kontak</span>
+          </div>
+          <p class="card-desc">Informasi kontak yang tercantum pada CV saya.</p>
+
+          <div class="contact-info-list">
+            <div class="contact-box">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <div class="contact-label">Email</div>
+                <a href="mailto:fakhrul1807@gmail.com" class="contact-value">fakhrul1807@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-box">
+              <i class="fa-brands fa-whatsapp"></i>
+              <div>
+                <div class="contact-label">Telepon / WhatsApp</div>
+                <a href="https://wa.me/6282274511848" target="_blank" rel="noopener" class="contact-value"> +62 822-7451-1848 </a>
+              </div>
+            </div>
+
+            <div class="contact-box">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <div class="contact-label">Domisili</div>
+                <span class="contact-value">Bekasi, Jawa Barat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>Kirim Email</span>
+          </div>
+
+          <form id="emailForm" class="contact-form" onsubmit="sendMail(event)">
+            <div class="form-group">
+              <label for="name">Nama Anda</label>
+              <input type="text" id="name" name="name" placeholder="Nama Anda" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Anda</label>
+              <input type="email" id="email" name="email" placeholder="Email Anda" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Pesan Anda</label>
+              <textarea id="message" name="message" placeholder="Pesan Anda" required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-full"><i class="fa-solid fa-paper-plane"></i> Kirim Email</button>
+            <div id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
     <footer>
-      © Fakhrul Mudzakkir Shiddiq —
-      <span id="waktu"></span>
+      <div class="footer-content">
+        <div>
+          <strong>© Fakhrul Mudzakkir Shiddiq</strong> —
+          <span id="waktu"></span>
+        </div>
+
+        <div class="footer-socials">
+          <a href="https://www.youtube.com/@famushi" target="_blank" rel="noopener" class="social-pill" aria-label="YouTube"> <i class="fa-brands fa-youtube" style="color: #ff0000"></i> YouTube </a>
+          <a href="https://tiktok.com/@famushi" target="_blank" rel="noopener" class="social-pill" aria-label="TikTok"> <i class="fa-brands fa-tiktok" style="color: #25f4ee"></i> TikTok </a>
+          <a href="https://www.instagram.com/vsky.edit/" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram"> <i class="fa-brands fa-instagram" style="color: #e1306c"></i> Instagram </a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
